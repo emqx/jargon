@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ARGON2_VERSION 13
 #define JARGON_IS_VALID_TYPE(v) (v <= Argon2_id)
 #define JARGON_ERROR_TUPLE(env, error)                                         \
   enif_make_tuple2(env, enif_make_atom(env, "error"), enif_make_int(env, error))
@@ -56,7 +55,7 @@ static ERL_NIF_TERM argon2_hash_nif(ErlNifEnv *env, int argc,
       argon2_hash((uint32_t)t_cost, m_cost, parallelism, password.data,
                   (size_t)password.size, salt.data, (size_t)salt.size, raw_hash,
                   (size_t)hash_len, encoded_hash, encoded_hash_len,
-                  (argon2_type)algorithm, ARGON2_VERSION);
+                  (argon2_type)algorithm, ARGON2_VERSION_NUMBER);
 
   if (result != ARGON2_OK) {
     free(raw_hash);
