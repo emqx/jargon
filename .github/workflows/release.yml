@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Erlang
         uses: erlef/setup-beam@v1
         with:
-          otp-version: OTP-27.0.1
-          rebar3-version: 3.23.0
+          otp-version: '28'
+          rebar3-version: '3.28.1'
       - name: Compile
         run: make compile
       - name: Run tests
@@ -25,7 +25,7 @@ jobs:
       - name: Add version to env
         run: echo "VER=$(echo ${{ github.ref_name }} | sed 's/v//')" >> $GITHUB_ENV
       - name: Upload release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             _build/default/lib/jargon/hex/jargon-${{ env.VER }}.tar
