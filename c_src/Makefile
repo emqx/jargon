@@ -52,6 +52,10 @@ endif
 CFLAGS += -I $(ERTS_INCLUDE_DIR) -I $(ERL_INTERFACE_INCLUDE_DIR) -I $(ARGON2_INCLUDE_DIR)
 CXXFLAGS += -I $(ERTS_INCLUDE_DIR) -I $(ERL_INTERFACE_INCLUDE_DIR) -I $(ARGON2_INCLUDE_DIR)
 
+# Compute the lanes one after another in the calling dirty scheduler. The hash is the same. Without
+# this, verify/2 starts as many OS threads as the parallelism value in the encoded hash says.
+CPPFLAGS += -DARGON2_NO_THREADS
+
 LDLIBS += -L $(ERL_INTERFACE_LIB_DIR) -lei
 LDFLAGS += -shared
 

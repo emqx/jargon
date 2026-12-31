@@ -2,6 +2,7 @@ name: Run tests
 
 on:
   push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -11,18 +12,16 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, macos-15-intel]
-        otp-version: [25.3.2.31, 26.2.5.2, 27.0.1]
+        otp-version: ['28']
     name: Test on OTP ${{ matrix.otp-version }} (${{ matrix.os }})
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
+        uses: actions/checkout@v7
       - name: Setup Erlang
         uses: erlef/setup-beam@v1
         with:
-          otp-version: OTP-${{ matrix.otp-version }}
-          rebar3-version: 3.23.0
+          otp-version: ${{ matrix.otp-version }}
+          rebar3-version: '3.28.1'
       - name: Compile
         run: make compile
       - name: Run tests
@@ -31,21 +30,19 @@ jobs:
     runs-on: windows-2022
     strategy:
       matrix:
-        otp-version: [25.3.2.31, 26.2.5.2, 27.0.1]
+        otp-version: ['28']
     name: Test on OTP ${{ matrix.otp-version }} (windows-2022)
     defaults:
       run:
         shell: msys2 {0}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
+        uses: actions/checkout@v7
       - name: Setup Erlang
         uses: erlef/setup-beam@v1
         with:
-          otp-version: OTP-${{ matrix.otp-version }}
-          rebar3-version: 3.23.0
+          otp-version: ${{ matrix.otp-version }}
+          rebar3-version: '3.28.1'
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
         with:

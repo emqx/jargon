@@ -18,6 +18,7 @@ logs
 *.iml
 rebar3.crashdump
 *~
-priv
+priv/*
+!priv/.gitkeep
 doc
 .DS_Store
